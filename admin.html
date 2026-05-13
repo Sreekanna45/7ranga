@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Advanced Admin Panel</title>
+  <style>
+    body{
+      font-family: Arial;
+      background:#111;
+      color:white;
+      padding:20px;
+    }
+
+    .card{
+      background:#1f1f1f;
+      padding:20px;
+      border-radius:10px;
+      margin-bottom:20px;
+    }
+
+    h1,h2{
+      color:#00ff99;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:10px;
+    }
+
+    th,td{
+      border:1px solid #444;
+      padding:10px;
+      text-align:center;
+    }
+
+    .next{
+      font-size:50px;
+      color:yellow;
+      text-align:center;
+      margin-top:20px;
+    }
+
+    button{
+      padding:10px 20px;
+      background:#00cc66;
+      border:none;
+      border-radius:5px;
+      cursor:pointer;
+      color:white;
+      font-weight:bold;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Admin Control Panel</h1>
+
+<div class="card">
+  <h2>Next Coming Number</h2>
+  <div class="next" id="nextNumber">5</div>
+
+  <button onclick="changeNumber()">Generate Next</button>
+</div>
+
+<div class="card">
+  <h2>Bet Statistics</h2>
+
+  <table>
+    <tr>
+      <th>Type</th>
+      <th>Total Bets</th>
+    </tr>
+
+    <tr>
+      <td>Red</td>
+      <td id="redBet">1200</td>
+    </tr>
+
+    <tr>
+      <td>Green</td>
+      <td id="greenBet">980</td>
+    </tr>
+
+    <tr>
+      <td>Violet</td>
+      <td id="violetBet">220</td>
+    </tr>
+
+    <tr>
+      <td>Big</td>
+      <td id="bigBet">1450</td>
+    </tr>
+
+    <tr>
+      <td>Small</td>
+      <td id="smallBet">950</td>
+    </tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Number Wise Bets</h2>
+
+  <table>
+    <tr>
+      <th>Number</th>
+      <th>Bet Amount</th>
+    </tr>
+
+    <tbody id="numberTable"></tbody>
+
+  </table>
+</div>
+
+<script>
+
+const pattern = [1,4,7,2,9,5,0,3,8,6];
+const hiddenSeed = 13;
+
+let roundId = 1;
+
+function getNextNumber() {
+
+  const patternValue =
+    pattern[roundId % pattern.length];
+
+  const result =
+    (patternValue + hiddenSeed + roundId) % 10;
+
+  roundId++;
+
+  return result;
+}
+
+function changeNumber() {
+
+  const num = getNextNumber();
+
+  document.getElementById("nextNumber").innerText = num;
+
+}
+
+function loadNumberBets() {
+
+  const tbody =
+    document.getElementById("numberTable");
+
+  tbody.innerHTML = "";
+
+  for(let i=0;i<10;i++) {
+
+    const amount =
+      Math.floor(Math.random()*5000);
+
+    tbody.innerHTML += `
+      <tr>
+        <td>${i}</td>
+        <td>₹ ${amount}</td>
+      </tr>
+    `;
+  }
+
+}
+
+loadNumberBets();
+
+</script>
+
+</body>
+</html>
